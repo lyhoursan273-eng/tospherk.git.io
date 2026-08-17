@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AhHourStore| ផឹកផ្ទាល់</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <h1 class="logo" onclick="goHome()">AhHourStore<br>កំដរ​ ផឹក</h1>
+    
+    <!-- Search Bar -->
+    <div class="search-box">
+      <input type="text" id="search-input" placeholder="Search premium tech..." oninput="filterProducts()">
+    </div>
+
+    <button class="cart-btn" onclick="openCartPage()">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
+
+  <!-- ================= PAGE 1: HOME PAGE ================= -->
+  <div id="home-page" class="page-section active-page">
+    
+    <!-- Auto-Scrolling Small Banner Slider -->
+    <section class="banner-slider-section">
+      <div class="container">
+        <div class="slider-wrapper" id="slider-wrapper">
+          <div class="slider-track" id="slider-track">
+            <div class="slide"><img src="images/banner1.jpg" alt="Promo Banner 1" onerror="this.src='https://i.pinimg.com/736x/81/0d/89/810d8927f67e110e55fc352d5ee81f92.jpg'"></div>
+            <div class="slide"><img src="images/banner2.jpg" alt="Promo Banner 2" onerror="this.src='https://i.pinimg.com/1200x/01/34/d7/0134d735f75a14d03335ee9943fd0890.jpg'"></div>
+            <div class="slide"><img src="images/banner3.jpg" alt="Promo Banner 3" onerror="this.src='https://i.pinimg.com/1200x/b9/a7/9c/b9a79cfd06223c32d41458f1fa35d23d.jpg'"></div>
+            <div class="slide"><img src="images/banner4.jpg" alt="Promo Banner 4" onerror="this.src='https://i.pinimg.com/736x/45/f5/24/45f524b526370591c37c10a9138cc1b7.jpg'"></div>
+            <div class="slide"><img src="images/banner5.jpg" alt="Promo Banner 5" onerror="this.src='https://i.pinimg.com/736x/b4/28/7a/b4287a580a006999858ad30baa806f1d.jpg'"></div>
+          </div>
+
+          <!-- Slider Controls -->
+          <button class="slider-btn prev-btn" onclick="prevSlide()">&larr;</button>
+          <button class="slider-btn next-btn" onclick="nextSlide()">&rarr;</button>
+
+          <!-- Slider Navigation Dots -->
+          <div class="slider-dots" id="slider-dots"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Badges Bar -->
+    <section class="features-bar">
+      <div class="feature-item">
+        <span class="feature-icon">🚀</span>
+        <div>
+          <h4>Local Drink </h4>
+          <p>fastest</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">📲</span>
+        <div>
+          <h4>Easy QR Payment</h4>
+          <p>Scan and submit receipt</p>
+        </div>
+      </div>
+      <div class="feature-item">
+        <span class="feature-icon">🛡️</span>
+        <div>
+          <h4>Discount for Sad</h4>
+          <p>Tos Pherk</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Store Container -->
+    <main class="container" id="products-section">
+      <div class="section-header">
+        <h2>Featured Products</h2>
+        <p>Thank You For Your Buying.</p>
+      </div>
+      
+      <div id="product-grid" class="product-grid"></div>
+    </main>
+  </div>
+
+  <!-- ================= PAGE 2: FULL-PAGE PRODUCT DETAIL ================= -->
+  <div id="detail-page" class="page-section">
+    <div class="container">
+      <button class="back-btn" onclick="goHome()">&larr; Back to Shop</button>
+      <div id="detail-body" class="full-detail-container"></div>
+    </div>
+  </div>
+
+  <!-- ================= PAGE 3: FULL-PAGE CHECKOUT & CART ================= -->
+  <div id="checkout-page" class="page-section">
+    <div class="container">
+      <button class="back-btn" onclick="goHome()">&larr; Continue Shopping</button>
+      
+      <div class="checkout-layout">
+        
+        <!-- Left Side: Forms (Step 1 Shipping + Step 2 Payment) -->
+        <div class="checkout-left">
+          
+          <!-- Step 1: Shipping Info Form -->
+          <div id="shipping-step" class="checkout-step active-step">
+            <h2>1. Shipping Information</h2>
+            <form id="shipping-form" onsubmit="goToPaymentStep(event)">
+              <div class="form-group">
+                <label for="cust-name">Full Name</label>
+                <input type="text" id="cust-name" placeholder="John Doe" required>
+              </div>
+
+              <div class="form-group">
+                <label for="cust-phone">Phone Number</label>
+                <input type="tel" id="cust-phone" placeholder="+123456789" required>
+              </div>
+
+              <div class="form-group">
+                <label for="cust-address">Shipping Address</label>
+                <textarea id="cust-address" rows="3" placeholder="Street Address, City, Zip Code" required></textarea>
+              </div>
+
+              <button type="submit" class="primary-btn checkout-step-btn">Proceed to Payment &rarr;</button>
+            </form>
+          </div>
+
+          <!-- Step 2: QR Payment & Receipt Form -->
+          <div id="payment-step" class="checkout-step">
+            <h2>2. Scan QR & Upload Payment Receipt</h2>
+            
+            <div class="payment-box">
+              <p>Scan with your mobile banking app:</p>
+              <img src="images/qr-code.png" alt="Payment QR Code" class="qr-img">
+              <p class="pay-amount">Amount to Pay: <strong>$<span id="checkout-total">0.00</span></strong></p>
+            </div>
+
+            <form id="payment-form" onsubmit="handlePaymentSubmit(event)">
+              <div class="form-group">
+                <label for="receipt-file">Upload Payment Receipt (Image)</label>
+                <input type="file" id="receipt-file" accept="image/*" required>
+              </div>
+
+              <div id="file-error-msg" class="error-msg" style="display:none;">Please select a receipt image before confirming.</div>
+
+              <div class="btn-group-modal">
+                <button type="button" class="secondary-btn" onclick="backToShipping()">&larr; Back to Shipping</button>
+                <button type="submit" class="primary-btn confirm-btn">Confirm & Submit Order</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Step 3: Order Success Screen (Replaces Alert Message) -->
+          <div id="success-step" class="checkout-step">
+            <div class="success-box">
+              <div class="success-icon">🎉</div>
+              <h2>Order Placed Successfully!</h2>
+              <p class="success-subtitle">Thank you for your purchase with MiniStore.</p>
+              
+              <div class="order-summary-card">
+                <h3>Order Summary</h3>
+                <p><strong>Customer:</strong> <span id="confirm-cust-name"></span></p>
+                <p><strong>Phone:</strong> <span id="confirm-cust-phone"></span></p>
+                <p><strong>Shipping Address:</strong> <span id="confirm-cust-address"></span></p>
+                <p><strong>Status:</strong> <span class="status-badge">Payment Receipt Uploaded (Pending Verification)</span></p>
+              </div>
+
+              <button class="primary-btn" onclick="goHome()" style="margin-top: 1.5rem; width: auto; padding: 0.8rem 2rem;">Back to Home Page</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Full Cart Summary -->
+        <div class="checkout-right">
+          <div class="cart-summary-card">
+            <h3>Your Shopping Cart</h3>
+            <div id="cart-items" class="cart-items"></div>
+
+            <div class="cart-footer">
+              <div class="summary-line">
+                <span>Subtotal</span>
+                <span>$<span id="cart-subtotal">0.00</span></span>
+              </div>
+              <div class="summary-line">
+                <span>Shipping</span>
+                <span class="free-badge">FREE</span>
+              </div>
+              <hr class="divider">
+              <div class="summary-total">
+                <h3>Total</h3>
+                <h3>$<span id="cart-total">0.00</span></h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <h2 class="footer-logo">តោះផឹក</h2>
+        <p>ផឹកដោយការទទួលខុសត្រូវ</p>
+        <p class="copyright">&copy; 2026 AhHourStore Inc. All rights reserved.</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#" onclick="goHome()">Home</a></li>
+            <li><a href="#" onclick="openCartPage()">Shopping Cart</a></li>
+            <li><a href="#products-section">Featured Products</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Customer Care</h4>
+          <ul>
+            <li><a href="#">Payment Methods (QR)</a></li>
+            <li><a href="#">Shipping Policy</a></li>
+            <li><a href="#">Support Center</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Files -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
